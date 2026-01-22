@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chifa El Dragón Dorado | Auténtica Fusión Peruano-China</title>
+    <style>
+        
+        :root {
+            --rojo-principal: #a7b300;
+            --rojo-oscuro: #800000;
+            --dorado: #ffcc00;
+            --beige: #fff9f0;
+            --gris-claro: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: #333;
+            background-color: var(--beige);
+        }
+
+        
+        header {
+    background-image: 
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("img-01.png"); 
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    padding: 2.5rem 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+        
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        nav ul li {
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--dorado);
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--dorado);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        nav ul li a:hover::after {
+            width: 70%;
+        }
+
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 30px auto;
+            max-width: 90%;
+        }
+        
+        table {
+            width: 100%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 600px;
+        }
+        
+        th, td {
+            border: none;
+            padding: 18px 20px;
+            text-align: left;
+            transition: background-color 0.2s ease;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, var(--rojo-principal) 0%, var(--rojo-oscuro) 100%);
+            color: white;
+        }
+        
+        th {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        tbody tr:hover {
+            background-color: rgba(179, 0, 0, 0.05);
+            transform: scale(1.002);
+            transition: transform 0.2s ease;
+        }
+        
+        tbody tr:last-child {
+            background-color: rgba(255, 204, 0, 0.1);
+            font-weight: bold;
+            color: var(--rojo-oscuro);
+        }
+        
+        td[rowspan] {
+            background-color: rgba(179, 0, 0, 0.07);
+            font-weight: 600;
+        }
+
+        section { 
+            padding: 60px 20px; 
+            max-width: 900px; 
+            margin: auto; 
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-header h2 {
+            display: inline-block;
+            padding-bottom: 10px;
+            color: var(--rojo-oscuro);
+            position: relative;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--rojo-principal), var(--dorado));
+        }
+        
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--rojo-principal);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--rojo-principal);
+            box-shadow: 0 0 0 3px rgba(179, 0, 0, 0.1);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .radio-option:hover {
+            border-color: var(--rojo-principal);
+            background-color: rgba(179, 0, 0, 0.03);
+        }
+        
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--rojo-principal) 0%, var(--rojo-oscuro) 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(179, 0, 0, 0.3);
+            background: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--rojo-principal) 100%);
+        }
+
+        
+        .media-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .featured-image {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .featured-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+      
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #222 0%, #000 100%);
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dorado);
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            section {
+                padding: 40px 15px;
+            }
+            
+            form {
+                padding: 25px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+            }
+            
+            .radio-option {
+                min-width: 100%;
+            }
+            
+            table {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        
+            <div class="logo-icon">🐉</div>
+            <h1>CHIFA EL DRAGÓN DORADO</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Nuestro Menú</a></li>
+                <li><a href="#multimedia">Galería</a></li>
+                <li><a href="#contacto">Reservaciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <div class="section-header">
+                <h2>Bienvenidos a la mejor fusión</h2>
+            </div>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 0 auto 30px;">
+                Disfruta de la auténtica tradición del Chifa peruano en un ambiente acogedor. 
+                Ingredientes frescos y el secreto de la casa en cada plato. Más de 30 años 
+                compartiendo el sabor de nuestra fusión.
+            </p>
+        </section>
+
+        <section id="multimedia">
+            <div class="section-header">
+                <h2>Nuestra Especialidad</h2>
+            </div>
+            <div class="media-container">
+                <img src="img-02.jpeg"
+                     alt="Plato de Arroz Chaufa" class="featured-image">
+                <p class="image-caption">Imagen: Nuestro legendario Arroz Chaufa Especial, preparado con la receta secreta familiar</p>
+            </div>
+            <div> 
+               <img src="img-03.webp"
+                     alt="tallarines saltados" class="featured-image">
+                <p class="image-caption">Imagen: Cutro estilo de  Tallarines Saltados con pollo, carne de res y vegetales frescos</p>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="section-header">
+                <h2>Carta de Precios</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Plato</th>
+                            <th>Precio (S/.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">Clásicos</td>
+                            <td>Arroz Chaufa de Pollo</td>
+                            <td>25.00</td>
+                        </tr>
+                        <tr>
+                            <td>Tallarín Saltado</td>
+                            <td>28.00</td>
+                        </tr>
+                        <tr>
+                            <td>Especialidades</td>
+                            <td>Kam Lu Wantán</td>
+                            <td>35.00</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center; font-size: 1.1rem;">
+                                <strong>Promoción Familiar (4 personas)</strong><br>
+                                <small>Incluye entrada, plato principal y postre</small>
+                            </td>
+                            <td style="font-size: 1.2rem;">110.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <div class="section-header">
+                <h2>Reserva tu Mesa</h2>
+            </div>
+            <form action="#">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipo_reserva">Tipo de Mesa:</label>
+                    <select id="tipo_reserva" name="tipo_reserva">
+                        <option value="pareja">Mesa para 2 personas</option>
+                        <option value="familiar">Mesa Familiar (4-6 personas)</option>
+                        <option value="grupo">Mesa para Grupo (8+ personas)</option>
+                        <option value="negocios">Reunión de Negocios</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Preferencia de Zona:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" id="terraza" name="zona" value="terraza">
+                            <span>Terraza al aire libre</span>
+                        </label>
+                       
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" id="privado" name="zona" value="privado">
+                            <span>Área Privada</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Comentarios Adicionales:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Indica si hay alguna preferencia especial, alergias, o celebración..."></textarea>
+                </div>
+
+                <button type="submit">Confirmar Reservación</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🐉</div>
+            <h3>Chifa El Dragón Dorado</h3>
+            <p>Fusión que conquista paladares desde 2026</p>
+            
+            <div class="footer-info">
+                <div>
+                    <strong>Horario:</strong><br>
+                    Lunes a Domingo<br>
+                    12:00 pm - 11:00 pm
+                </div>
+                <div>
+                    <strong>Dirección:</strong><br>
+                    Av. no sabemos <br>
+                    Lima, Perú
+                </div>
+                <div>
+                    <strong>Teléfono:</strong><br>
+                    987654321 <br>
+                </div>
+                <div>
+                    <strong>Email:</strong><br>
+                    dragondorado@gmail.com
+                </div>
+                <div>
+                    <strong>Síguenos:</strong><br>
+                    Facebook | Instagram | Twitter
+                
+            </div>
+            
+            
+            <div class="copyright">
+                <p>&copy; 2026 Chifa El Dragón Dorado </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
